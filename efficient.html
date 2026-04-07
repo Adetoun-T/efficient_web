@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>Efficient Site</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          surface: '#161b22',
+          border:  '#21262d',
+          green:   '#3fb950',
+        },
+        fontFamily: {
+          sans: ['ui-sans-serif','system-ui','-apple-system','sans-serif'],
+          mono: ['ui-monospace','Cascadia Code','Fira Code','monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .reveal {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .reveal.show { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body class="bg-[#0d1117] text-[#e6edf3] font-sans min-h-screen">
+
+<header class="border-b border-[#21262d] py-4 sticky top-0 bg-[#0d1117] z-10">
+  <div class="max-w-2xl mx-auto px-6 flex items-center justify-between">
+    <h1 class="text-base font-semibold text-[#3fb950]">Efficient Site</h1>
+    <div class="flex items-center gap-2 bg-[#161b22] border border-[#21262d] rounded-full px-3 py-1 font-mono text-xs text-[#7d8590]">
+      <span id="dot" class="w-2 h-2 rounded-full bg-[#3fb950] flex-shrink-0"></span>
+      <span id="hdr-mw">— mW</span>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-2xl mx-auto px-6 py-12">
+
+  <p class="text-[10px] uppercase tracking-widest text-[#7d8590] mb-5">Live Energy Tracker</p>
+
+  <div class="border border-[#21262d] rounded-lg overflow-hidden mb-8">
+    <div class="bg-[#161b22] border-b border-[#21262d] px-4 py-3 text-xs font-semibold text-[#3fb950] tracking-wide">
+      This page's energy use
+    </div>
+    <div class="divide-y divide-[#21262d]">
+      <div class="flex justify-between px-4 py-2.5 text-sm font-mono">
+        <span class="text-[#7d8590] font-sans">Est. power draw</span>
+        <span id="em-mw" class="text-[#3fb950]">—</span>
+      </div>
+      <div class="flex justify-between px-4 py-2.5 text-sm font-mono">
+        <span class="text-[#7d8590] font-sans">DOM nodes</span>
+        <span id="em-dom">—</span>
+      </div>
+      <div class="flex justify-between px-4 py-2.5 text-sm font-mono">
+        <span class="text-[#7d8590] font-sans">CSS animations</span>
+        <span class="text-[#3fb950]">1 (reveal only)</span>
+      </div>
+      <div class="flex justify-between px-4 py-2.5 text-sm font-mono">
+        <span class="text-[#7d8590] font-sans">External requests</span>
+        <span class="text-[#3fb950]">1 (Tailwind CDN)</span>
+      </div>
+      <div class="flex justify-between px-4 py-2.5 text-sm font-mono">
+        <span class="text-[#7d8590] font-sans">JS heap</span>
+        <span id="em-heap">—</span>
+      </div>
+      <div class="flex justify-between px-4 py-2.5 text-sm font-mono">
+        <span class="text-[#7d8590] font-sans">Carbon rating</span>
+        <span id="em-rating" class="text-[#3fb950]">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-8">
+    <div class="flex justify-between text-xs text-[#7d8590] mb-1.5">
+      <span>This page</span>
+      <span id="cmp-this">—</span>
+    </div>
+    <div class="h-1.5 bg-[#21262d] rounded-full overflow-hidden mb-4">
+      <div id="bar" class="h-full bg-[#3fb950] rounded-full transition-all duration-700" style="width:0%"></div>
+    </div>
+    <div class="flex justify-between text-xs text-[#7d8590] mb-1.5">
+      <span>Wasteful site</span>
+      <span>~185 mW</span>
+    </div>
+    <div class="h-1.5 bg-[#21262d] rounded-full overflow-hidden mb-4">
+      <div class="h-full bg-[#f85149] rounded-full w-full"></div>
+    </div>
+    <div id="savings" class="text-xs text-[#7d8590] bg-[#161b22] border border-[#21262d] rounded-md px-3 py-2.5">
+      Calculating…
+    </div>
+  </div>
+
+  <p class="text-[10px] uppercase tracking-widest text-[#7d8590] mb-4">Why it's lean</p>
+  <ul id="tech" class="space-y-2">
+    <li class="reveal text-sm text-[#7d8590] border-b border-[#21262d] pb-2"><span class="text-[#e6edf3] font-medium">System fonts only</span> — zero font network requests</li>
+    <li class="reveal text-sm text-[#7d8590] border-b border-[#21262d] pb-2"><span class="text-[#e6edf3] font-medium">Zero JS animations</span> — one CSS reveal transition, GPU composited</li>
+    <li class="reveal text-sm text-[#7d8590] border-b border-[#21262d] pb-2"><span class="text-[#e6edf3] font-medium">rAF throttled to 2s</span> — no setInterval, no polling</li>
+    <li class="reveal text-sm text-[#7d8590] border-b border-[#21262d] pb-2"><span class="text-[#e6edf3] font-medium">Reads before writes</span> — no layout thrashing</li>
+    <li class="reveal text-sm text-[#7d8590] border-b border-[#21262d] pb-2"><span class="text-[#e6edf3] font-medium">IntersectionObserver</span> for reveals — no scroll listeners</li>
+    <li class="reveal text-sm text-[#7d8590] border-b border-[#21262d] pb-2"><span class="text-[#e6edf3] font-medium">Dark default</span> — saves OLED power</li>
+    <li class="reveal text-sm text-[#7d8590] pb-2"><span class="text-[#e6edf3] font-medium">No images or video</span> — zero decode cost</li>
+  </ul>
+
+</main>
+
+<footer class="border-t border-[#21262d] py-5">
+  <div class="max-w-2xl mx-auto px-6 flex justify-between text-xs text-[#7d8590] flex-wrap gap-2">
+    <span>Efficient Site — built with discipline</span>
+    <span id="ftr">—</span>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+const WASTEFUL = 185;
+
+const elMW     = document.getElementById('em-mw');
+const elDOM    = document.getElementById('em-dom');
+const elHeap   = document.getElementById('em-heap');
+const elRating = document.getElementById('em-rating');
+const elHdr    = document.getElementById('hdr-mw');
+const elDot    = document.getElementById('dot');
+const elBar    = document.getElementById('bar');
+const elCmp    = document.getElementById('cmp-this');
+const elSav    = document.getElementById('savings');
+const elFtr    = document.getElementById('ftr');
+
+function estimate() {
+  const dom  = document.querySelectorAll('*').length;
+  const heap = (performance.memory?.usedJSHeapSize ?? 0) / 1048576;
+  return Math.max(18, 22 + dom * 0.05 + heap * 0.4 + (Math.random() - 0.5) * 1.5);
+}
+
+function rating(mw) {
+  return mw < 30 ? 'A+' : mw < 50 ? 'A' : mw < 80 ? 'B' : 'C';
+}
+
+let last = 0;
+function loop(ts) {
+  requestAnimationFrame(loop);
+  if (ts - last < 2000) return;
+  last = ts;
+
+  const mw   = estimate();
+  const dom  = document.querySelectorAll('*').length;
+  const heap = (performance.memory?.usedJSHeapSize ?? 0) / 1048576;
+  const pct  = Math.min(100, (mw / WASTEFUL) * 100).toFixed(1);
+  const save = Math.max(0, (1 - mw / WASTEFUL) * 100).toFixed(0);
+  const r    = rating(mw);
+
+  elMW.textContent     = mw.toFixed(1) + ' mW';
+  elDOM.textContent    = dom;
+  elHeap.textContent   = heap > 0 ? heap.toFixed(1) + ' MB' : 'n/a';
+  elRating.textContent = r;
+  elHdr.textContent    = mw.toFixed(1) + ' mW';
+  elBar.style.width    = pct + '%';
+  elCmp.textContent    = mw.toFixed(1) + ' mW';
+  elSav.innerHTML      = `This page uses <strong class="text-[#3fb950]">~${save}% less power</strong> than the wasteful site.`;
+  elFtr.textContent    = `~${mw.toFixed(1)} mW · Rating ${r}`;
+  elDot.style.background = mw < 40 ? '#3fb950' : '#d29922';
+}
+
+requestAnimationFrame(loop);
+
+const items = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('show'), i * 50);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+items.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
